@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliacao Basica de Saude</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-slate-800">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
+    <section class="w-full max-w-6xl">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,360px)] lg:justify-center lg:items-start">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="mb-6">
+            <h1 class="text-2xl font-semibold">Avaliacao de Saude</h1>
+            <p class="mt-2 text-sm text-slate-500">Preencha os dados para gerar uma analise simples automaticamente.</p>
+          </div>
+
+          <form id="healthForm" class="space-y-4">
+            <div>
+              <label for="heartRate" class="mb-1 block text-sm font-medium">Frequencia cardiaca (bpm)</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </span>
+                <input id="heartRate" type="number" min="0" step="1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 72">
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="pressureSys" class="mb-1 block text-sm font-medium">P.A sistolica</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-stethoscope"></i>
+                  </span>
+                  <input id="pressureSys" type="number" min="0" step="1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 120">
+                </div>
+              </div>
+
+              <div>
+                <label for="pressureDia" class="mb-1 block text-sm font-medium">P.A diastolica</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-gauge-high"></i>
+                  </span>
+                  <input id="pressureDia" type="number" min="0" step="1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 80">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="weight" class="mb-1 block text-sm font-medium">Peso (kg)</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-weight-scale"></i>
+                  </span>
+                  <input id="weight" type="number" min="0" step="0.1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 70">
+                </div>
+              </div>
+
+              <div>
+                <label for="height" class="mb-1 block text-sm font-medium">Altura (m)</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-ruler-vertical"></i>
+                  </span>
+                  <input id="height" type="number" min="0" step="0.01" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 1.75">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="waist" class="mb-1 block text-sm font-medium">Cintura (cm)</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                  </span>
+                  <input id="waist" type="number" min="0" step="0.1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 85">
+                </div>
+              </div>
+
+              <div>
+                <label for="hip" class="mb-1 block text-sm font-medium">Quadril (cm)</label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                  </span>
+                  <input id="hip" type="number" min="0" step="0.1" class="w-full rounded-xl border border-slate-300 px-10 py-3 outline-none transition focus:border-slate-500" placeholder="Ex.: 100">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
+              Calcular avaliacao
+            </button>
+          </form>
+        </div>
+
+        <aside class="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div id="overallBadge" class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-3xl">
+              🙂
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold">Feedback</h2>
+              <p id="overallText" class="text-sm text-slate-500">Preencha o formulario para ver o resultado.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <div class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-medium">Frequencia cardiaca</span>
+                <span id="heartRateStatus" class="text-2xl">-</span>
+              </div>
+              <p id="heartRateResult" class="mt-2 text-sm text-slate-500">Aguardando dados.</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-medium">Pressao arterial</span>
+                <span id="pressureStatus" class="text-2xl">-</span>
+              </div>
+              <p id="pressureResult" class="mt-2 text-sm text-slate-500">Aguardando dados.</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-medium">IMC</span>
+                <span id="imcStatus" class="text-2xl">-</span>
+              </div>
+              <p id="imcResult" class="mt-2 text-sm text-slate-500">Aguardando dados.</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-medium">RCQ</span>
+                <span id="rcqStatus" class="text-2xl">-</span>
+              </div>
+              <p id="rcqResult" class="mt-2 text-sm text-slate-500">Aguardando dados.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("healthForm");
+
+    const parseInputValue = (id) => {
+      const rawValue = document.getElementById(id).value.trim().replace(",", ".");
+      return Number(rawValue);
+    };
+
+    const getEmoji = (level) => {
+      if (level === "good") return "🟢";
+      if (level === "warning") return "🟡";
+      return "🔴";
+    };
+
+    const getHealthRate = (heartRate) => {
+      if (heartRate >= 60 && heartRate <= 100) {
+        return { level: "good", text: `Frequencia normal (${heartRate} bpm).` };
+      }
+      if ((heartRate >= 50 && heartRate < 60) || (heartRate > 100 && heartRate <= 110)) {
+        return { level: "warning", text: `Frequencia em atencao (${heartRate} bpm).` };
+      }
+      return { level: "danger", text: `Frequencia fora do ideal (${heartRate} bpm).` };
+    };
+
+    const getPressureRate = (sys, dia) => {
+      if (sys <= 120 && dia <= 80) {
+        return { level: "good", text: `Pressao adequada (${sys}/${dia} mmHg).` };
+      }
+      if (sys <= 139 || dia <= 89) {
+        return { level: "warning", text: `Pressao em alerta (${sys}/${dia} mmHg).` };
+      }
+      return { level: "danger", text: `Pressao alta (${sys}/${dia} mmHg).` };
+    };
+
+    const getImcRate = (imc) => {
+      if (imc >= 18.5 && imc <= 24.9) {
+        return { level: "good", text: `IMC: ${imc.toFixed(1)}. Faixa adequada.` };
+      }
+      if ((imc >= 17 && imc < 18.5) || (imc > 24.9 && imc <= 29.9)) {
+        return { level: "warning", text: `IMC: ${imc.toFixed(1)}. Valor em atencao.` };
+      }
+      return { level: "danger", text: `IMC: ${imc.toFixed(1)}. Fora do ideal.` };
+    };
+
+    const getRcqRate = (rcq) => {
+      if (rcq < 0.85) {
+        return { level: "good", text: `RCQ: ${rcq.toFixed(2)}. Baixo risco.` };
+      }
+      if (rcq < 0.95) {
+        return { level: "warning", text: `RCQ: ${rcq.toFixed(2)}. Risco moderado.` };
+      }
+      return { level: "danger", text: `RCQ: ${rcq.toFixed(2)}. Risco elevado.` };
+    };
+
+    const updateCard = (statusId, textId, result) => {
+      document.getElementById(statusId).textContent = getEmoji(result.level);
+      document.getElementById(textId).textContent = result.text;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const heartRate = parseInputValue("heartRate");
+      const pressureSys = parseInputValue("pressureSys");
+      const pressureDia = parseInputValue("pressureDia");
+      const weight = parseInputValue("weight");
+      const height = parseInputValue("height");
+      const waist = parseInputValue("waist");
+      const hip = parseInputValue("hip");
+
+      if ([heartRate, pressureSys, pressureDia, weight, height, waist, hip].some((value) => !Number.isFinite(value) || value <= 0)) {
+        document.getElementById("overallBadge").textContent = "⚪";
+        document.getElementById("overallText").textContent = "Preencha todos os campos para calcular.";
+        return;
+      }
+
+      const imc = weight / (height * height);
+      const rcq = waist / hip;
+
+      const heartRateResult = getHealthRate(heartRate);
+      const pressureResult = getPressureRate(pressureSys, pressureDia);
+      const imcResult = getImcRate(imc);
+      const rcqResult = getRcqRate(rcq);
+
+      updateCard("heartRateStatus", "heartRateResult", heartRateResult);
+      updateCard("pressureStatus", "pressureResult", pressureResult);
+      updateCard("imcStatus", "imcResult", imcResult);
+      updateCard("rcqStatus", "rcqResult", rcqResult);
+
+      const levels = [heartRateResult.level, pressureResult.level, imcResult.level, rcqResult.level];
+      const hasDanger = levels.includes("danger");
+      const hasWarning = levels.includes("warning");
+
+      let overall = {
+        emoji: "🟢",
+        text: "Sua avaliacao geral esta boa."
+      };
+
+      if (hasDanger) {
+        overall = {
+          emoji: "🔴",
+          text: "Sua avaliacao geral indica pontos importantes de atencao."
+        };
+      } else if (hasWarning) {
+        overall = {
+          emoji: "🟡",
+          text: "Sua avaliacao geral indica cuidado moderado."
+        };
+      }
+
+      document.getElementById("overallBadge").textContent = overall.emoji;
+      document.getElementById("overallText").textContent = overall.text;
+    });
+  </script>
+</body>
+</html>
